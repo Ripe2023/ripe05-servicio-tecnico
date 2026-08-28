@@ -1,6 +1,6 @@
 import DiagnosticAlert from "./diagnostic-alert";
 
-const whatsapp = "https://wa.me/56957514066?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20de%20RIPE_05";
+const whatsapp = "https://wa.me/56957514066?text=Hola%2C%20quiero%20aprovechar%20mi%20diagn%C3%B3stico%20gratuito%20con%20RIPE_05";
 const photos = Array.from({ length: 23 }, (_, index) => `/fotos/ripe05-${String(index + 1).padStart(2, "0")}.jpeg`);
 
 const services = [
