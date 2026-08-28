@@ -1,4 +1,7 @@
+import DiagnosticAlert from "./diagnostic-alert";
+
 const whatsapp = "https://wa.me/56957514066?text=Hola%2C%20quiero%20cotizar%20un%20servicio%20de%20RIPE_05";
+const photos = Array.from({ length: 23 }, (_, index) => `/fotos/ripe05-${String(index + 1).padStart(2, "0")}.jpeg`);
 
 const services = [
   { n: "01", title: "Mantenimiento preventivo", text: "La limpieza interna, el cambio de pasta térmica y la revisión de ventilación ayudan a prevenir sobrecalentamiento, lentitud y fallas prematuras. Es ideal para conservar el rendimiento de tu notebook y extender su vida útil." },
@@ -16,7 +19,7 @@ export default function Home() {
           <span><b>RIPE_05</b><small>Servicio técnico y web</small></span>
         </a>
         <nav aria-label="Navegación principal">
-          <a href="#servicios">Servicios</a><a href="#proceso">Proceso</a><a href="#garantia">Compromiso</a>
+          <a href="#servicios">Servicios</a><a href="#trabajos">Trabajos</a><a href="#proceso">Proceso</a><a href="#garantia">Compromiso</a>
         </nav>
         <a className="navCta" href={whatsapp} target="_blank" rel="noreferrer">Solicitar cotización</a>
       </header>
@@ -51,6 +54,13 @@ export default function Home() {
 
       <section className="process" id="proceso"><div className="shell processGrid"><div><p className="kicker"><span />Cómo trabajamos</p><h2>Un proceso claro,<br/>sin sorpresas.</h2></div><ol><li><b>01</b><div><h3>Recibimos tu consulta</h3><p>Cuéntanos por WhatsApp qué ocurre con tu notebook o qué necesitas para tu página web. Mientras más detalles compartas, mejor podremos orientarte desde el inicio.</p></div></li><li><b>02</b><div><h3>Revisamos y orientamos</h3><p>Revisamos el equipo para encontrar el origen de la falla o analizamos tu negocio para definir una página web útil, clara y acorde a tus objetivos.</p></div></li><li><b>03</b><div><h3>Autorizas el trabajo</h3><p>Te presentamos la solución, el alcance y las condiciones. El trabajo comienza solamente cuando apruebas la propuesta.</p></div></li><li><b>04</b><div><h3>Probamos y entregamos</h3><p>Probamos el notebook reparado o revisamos la página web antes de entregarla o publicarla, para asegurar un resultado funcional y listo para usar.</p></div></li></ol></div></section>
 
+      <section className="workGallery" id="trabajos">
+        <div className="shell">
+          <div className="sectionHead galleryHead"><div><p className="kicker"><span />Trabajos reales</p><h2>Experiencia que<br/>puedes ver.</h2></div><p>Conoce parte de nuestro trabajo en mantenimiento, diagnóstico y reparación de equipos. Cada notebook se revisa cuidadosamente antes de ser entregado.</p></div>
+          <div className="photoGrid">{photos.map((photo, index) => <figure className={`photoCard photoCard${(index % 5) + 1}`} key={photo}><img src={photo} alt={`Trabajo técnico realizado por RIPE_05, fotografía ${index + 1}`} loading="lazy"/><figcaption><span>RIPE_05</span><b>{String(index + 1).padStart(2, "0")}</b></figcaption></figure>)}</div>
+        </div>
+      </section>
+
       <section className="guarantee shell" id="garantia">
         <div className="seal"><img src="/logo-ripe05.png" alt="Sello RIPE 05" /></div>
         <div><p className="kicker dark"><span />Compromiso local</p><h2>Atención desde Achao,<br/>para Quinchao y más.</h2><p>RIPE_05 realiza sus servicios en Achao, comuna de Quinchao, Región de Los Lagos. La atención es directa y cercana: explicamos cada diagnóstico, recomendamos solo lo necesario y cuidamos cada reparación o proyecto web como una inversión de nuestros clientes.</p><div className="facts"><span><b>01</b> Diagnóstico explicado</span><span><b>02</b> Solución a tu medida</span><span><b>03</b> Entrega comprobada</span></div></div>
@@ -59,6 +69,7 @@ export default function Home() {
       <section className="cta"><div className="shell"><p className="kicker"><span />Achao · Quinchao · Los Lagos</p><h2>¿Necesitas reparar<br/>o crear tu página web?</h2><p>Escríbenos y cuéntanos qué necesitas. Te ayudaremos a elegir una solución que recupere el rendimiento de tu notebook o haga que tu negocio tenga una presencia web profesional.</p><a className="button light" href={whatsapp} target="_blank" rel="noreferrer">WhatsApp +56 9 5751 4066 <span>↗</span></a></div></section>
 
       <footer className="shell"><div className="brand"><img src="/logo-ripe05.png" alt="RIPE 05"/><span><b>RIPE_05</b><small>Servicio técnico y web</small></span></div><p>Achao, comuna de Quinchao<br/>Región de Los Lagos</p><p>Mantenimiento y reparación de notebooks<br/>Creación de páginas web para negocios</p><p>© 2026 RIPE_05</p></footer>
+      <DiagnosticAlert />
       <a className="floatWa" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Contactar a RIPE 05 por WhatsApp">WA</a>
     </main>
   );
